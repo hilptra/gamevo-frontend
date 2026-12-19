@@ -19,19 +19,19 @@ export function GameCatalogSkeleton() {
     <div
       aria-busy="true"
       aria-label="Memuat daftar game"
-      className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:gap-5 xl:grid-cols-4"
+      className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 xl:grid-cols-4"
     >
-      {Array.from({ length: 8 }).map((_, index) => (
+      {Array.from({ length: 9 }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-2xl border border-border bg-surface"
+          className="overflow-hidden rounded-xl border border-border bg-surface sm:rounded-2xl"
         >
           <Skeleton className="aspect-square w-full rounded-none" />
-          <div className="space-y-2.5 p-3 sm:space-y-3 sm:p-4 lg:p-5">
-            <Skeleton className="h-4 w-3/4 sm:h-5" />
-            <Skeleton className="h-3 w-1/2 sm:h-3.5" />
-            <div className="border-t border-border/80 pt-2.5 sm:pt-3">
-              <Skeleton className="h-6 w-20 rounded-lg" />
+          <div className="space-y-2 p-2 sm:space-y-3 sm:p-4 lg:p-5">
+            <Skeleton className="h-3.5 w-3/4 sm:h-5" />
+            <Skeleton className="h-2.5 w-1/2 sm:h-3.5" />
+            <div className="border-t border-border/80 pt-2 sm:pt-3">
+              <Skeleton className="h-5 w-16 rounded-lg sm:h-6 sm:w-20" />
             </div>
           </div>
         </div>

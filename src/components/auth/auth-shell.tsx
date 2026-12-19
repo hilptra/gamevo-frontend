@@ -17,9 +17,9 @@ export default function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden font-sans text-foreground lg:flex-row">
-      {/* Left Column - Gaming Branding */}
-      <div className="relative flex flex-col justify-between overflow-hidden border-b border-border bg-linear-to-br from-surface/75 via-surface/35 to-transparent p-5 sm:p-8 lg:w-[46%] lg:border-b-0 lg:border-r lg:p-14 xl:w-[48%]">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden font-sans text-foreground lg:flex-row">
+      {/* Left Column - Gaming Branding (Desktop) */}
+      <div className="relative hidden lg:flex lg:w-[46%] lg:flex-col lg:justify-between lg:overflow-hidden lg:border-r lg:border-border lg:bg-linear-to-br lg:from-surface/75 lg:via-surface/35 lg:to-transparent lg:p-14 xl:w-[48%]">
 
         {/* Brand Logo */}
         <div className="relative z-10 flex items-center justify-between gap-4">
@@ -38,10 +38,6 @@ export default function AuthShell({
 
         {/* Hero Content */}
         <div className="relative z-10 my-6 max-w-lg sm:my-8 lg:my-0">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface px-3 py-1 text-xs font-medium text-slate-300 sm:mb-5 sm:py-1.5">
-            <Zap className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-            <span>Checkout Terstruktur &amp; Aman</span>
-          </div>
 
           <h1 className="text-2xl font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {title}
@@ -87,18 +83,45 @@ export default function AuthShell({
             >
               Katalog Game
             </Link>
-            <span aria-hidden="true">•</span>
-            <span className="flex items-center gap-1.5 text-emerald-400">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
-              Layanan Aktif
-            </span>
           </div>
         </div>
       </div>
 
       {/* Right Column - Form Container */}
-      <main className="relative flex flex-1 items-center justify-center p-4 sm:p-8 lg:p-16">
-        <div className="relative z-10 w-full max-w-md">{children}</div>
+      <main className="relative flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:p-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 lg:hidden"
+          style={{
+            backgroundImage:
+              'radial-gradient(65% 45% at 50% 18%, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.08) 50%, transparent 80%)',
+          }}
+        />
+        <div className="relative z-10 flex w-full max-w-md flex-col items-center">
+          <div className="mb-6 flex flex-col items-center text-center lg:hidden">
+            <Link
+              href="/"
+              className="group inline-flex items-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            >
+              <BrandLogo size="md" />
+            </Link>
+            <h1 className="sr-only">{title}</h1>
+          </div>
+
+          <div className="w-full">{children}</div>
+
+          <div className="mt-6 flex flex-col items-center gap-2 text-center text-xs text-muted-foreground lg:hidden">
+            <Link
+              href="/"
+              className="rounded font-medium text-slate-300 transition-colors hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            >
+              Kembali ke Katalog Game
+            </Link>
+            <p className="text-[11px] text-slate-500">
+              © {new Date().getFullYear()} Gamevo Store. Hak cipta dilindungi.
+            </p>
+          </div>
+        </div>
       </main>
     </div>
   );

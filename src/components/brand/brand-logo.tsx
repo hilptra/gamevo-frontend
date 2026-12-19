@@ -238,19 +238,19 @@ const SIZE_CLASSES: Record<
   { mark: string; wordmark: string; gap: string }
 > = {
   sm: {
-    mark: 'h-7 w-auto',
-    wordmark: 'h-7 w-auto',
-    gap: 'gap-2',
+    mark: 'h-6 w-auto sm:h-7',
+    wordmark: 'h-6 w-auto sm:h-7',
+    gap: 'gap-1.5 sm:gap-2',
   },
   md: {
-    mark: 'h-9 w-auto',
-    wordmark: 'h-8 w-auto',
-    gap: 'gap-2.5',
+    mark: 'h-7 w-auto sm:h-9',
+    wordmark: 'h-6 w-auto sm:h-8',
+    gap: 'gap-2 sm:gap-2.5',
   },
   lg: {
-    mark: 'h-10 w-auto',
-    wordmark: 'h-9 w-auto',
-    gap: 'gap-3',
+    mark: 'h-8 w-auto sm:h-10',
+    wordmark: 'h-7 w-auto sm:h-9',
+    gap: 'gap-2 sm:gap-3',
   },
 };
 
