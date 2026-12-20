@@ -208,19 +208,27 @@
 
 @media (max-width: 767px) {
   .global-bg-gradient {
-    animation-duration: 32s;
+    animation: none;
+    transform: none;
+    will-change: auto;
   }
 
   .global-bg-glow-blue {
     height: 20rem;
     width: 20rem;
     filter: blur(36px);
+    animation: none;
+    transform: none;
+    will-change: auto;
   }
 
   .global-bg-glow-orange {
     height: 18rem;
     width: 18rem;
     filter: blur(40px);
+    animation: none;
+    transform: none;
+    will-change: auto;
   }
 }
 
